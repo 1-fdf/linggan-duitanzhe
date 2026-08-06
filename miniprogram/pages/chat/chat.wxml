@@ -1,0 +1,7 @@
+<view class="placeholder">
+  <view class="placeholder-title">对话页 · 开发中</view>
+  <view class="placeholder-desc">
+    Week 2 接入 dialogue 云函数后，这里将展示 DAG 追问式对话流程。
+  </view>
+  <button class="btn-back" bindtap="goBack">返回首页</button>
+</view>

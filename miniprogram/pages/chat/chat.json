@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "灵感对谈",
+  "usingComponents": {
+    "message-bubble": "./components/message-bubble/message-bubble",
+    "progress-panel": "./components/progress-panel/progress-panel",
+    "input-bar": "./components/input-bar/input-bar"
+  }
+}

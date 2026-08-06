@@ -1,0 +1,7 @@
+.progress-panel {
+  padding: 20rpx 24rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  background: #f3f4f6;
+  border-radius: 12rpx;
+}

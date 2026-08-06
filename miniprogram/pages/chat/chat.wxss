@@ -1,0 +1,23 @@
+.placeholder {
+  padding: 160rpx 48rpx;
+  text-align: center;
+}
+
+.placeholder-title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.placeholder-desc {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.btn-back {
+  margin-top: 48rpx;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 12rpx;
+}

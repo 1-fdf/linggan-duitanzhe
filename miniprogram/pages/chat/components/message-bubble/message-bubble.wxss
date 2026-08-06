@@ -1,0 +1,9 @@
+.msg-bubble {
+  max-width: 80%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  font-size: 28rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}

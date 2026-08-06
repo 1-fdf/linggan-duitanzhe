@@ -1,0 +1,7 @@
+<view class="placeholder">
+  <view class="placeholder-title">方案结果页 · 开发中</view>
+  <view class="placeholder-desc">
+    Week 4 接入 synthesize 云函数后，这里将展示职业决策方案。
+  </view>
+  <button class="btn-back" bindtap="goBack">返回</button>
+</view>

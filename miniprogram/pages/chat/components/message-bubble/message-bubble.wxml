@@ -1,0 +1,1 @@
+<view class="msg-bubble">{{message.content || ''}}</view>
