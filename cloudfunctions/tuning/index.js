@@ -11,9 +11,12 @@
  * 用法（云端测试入参）：
  * {
  *   "history": [{ "role": "user", "content": "我想转行" }, ...],
- *   "userInput": "我想从产品转数据分析"
+ *   "userInput": "我想从产品转数据分析",
+ *   "reasoning": "fast" | "low" | "medium" | "high"
  * }
- * 返回：{ question, strategy: { suggestedStrategy, dimension, hints }, round }
+ *   reasoning 可选：fast = 快思考（默认，不加 reasoning_effort）；
+ *   low/medium/high = 深度思考档位（对照实验用）。
+ * 返回：{ question, reasoning, strategy: { suggestedStrategy, dimension, hints }, round }
  *
  * 注意：shared/ 子目录为部署时从根目录 shared/ 复制的副本，修改根目录后需重新复制再部署。
  */
@@ -28,6 +31,7 @@ exports.main = async (event) => {
   const userInput = String(event.userInput || '').trim();
   if (!userInput) return { error: 'userInput 不能为空' };
 
+  const reasoning = ['low', 'medium', 'high'].includes(event.reasoning) ? event.reasoning : 'fast';
   const theme = event.theme || {};
   const activePath = history.map((_, i) => `n_${i}`);
   const round = history.length + 1;
@@ -56,13 +60,16 @@ exports.main = async (event) => {
   try {
     const ai = cloud.ai();
     const model = ai.createModel('cloudbase');
-    const result = await model.streamText({
+    const requestParams = {
       model: 'hy3',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: GrillPrompt.buildUserMessage(userInput) }
       ]
-    });
+    };
+    // 深度思考对照实验：fast 不加参数（快思考），low/medium/high 开启推理
+    if (reasoning !== 'fast') requestParams.reasoning_effort = reasoning;
+    const result = await model.streamText(requestParams);
 
     for await (const chunk of result.textStream) {
       question += chunk;
@@ -76,6 +83,7 @@ exports.main = async (event) => {
 
   return {
     question: question.trim(),
+    reasoning,
     strategy: {
       suggestedStrategy: strategy.suggestedStrategy,
       dimension: strategy.dimension,

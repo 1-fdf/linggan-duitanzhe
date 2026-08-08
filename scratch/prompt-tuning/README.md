@@ -18,6 +18,12 @@ node scratch/prompt-tuning/eval.js --auto
 
 # 真实云AI模式：问题从 tuning 云函数获取（需要先部署，见下）
 node scratch/prompt-tuning/eval.js --cloud
+
+# 深度思考组（对照实验B组）
+node scratch/prompt-tuning/eval.js --cloud --thinking high
+
+# 两组都跑完后对比结果
+node scratch/prompt-tuning/eval.js --compare
 ```
 
 ## 二、两种问题来源
@@ -44,6 +50,21 @@ node scratch/prompt-tuning/eval.js --cloud
 > 返回 `error` 字段时，最常见原因是「生文模型未开通」或模型名写错。
 
 > 只有真实云 AI 跑出来的分数才算数；fallback 只能验证管道。
+
+### 模式 3：对照实验（快思考 vs 深度思考，Day 5）
+
+hy3 默认是快思考（不加 `reasoning_effort` 参数）。要验证"深度思考"是否真的能提高追问质量，按下面流程跑两组（每组 6 场景 × 3 轮 = 18 轮，题目和回答脚本完全一致，唯一变量是思考模式）：
+
+1. **部署**：`cloudfunctions/tuning` 已支持 `reasoning` 入参（`fast` / `low` / `medium` / `high`），重新部署一次即可
+2. **A 组（对照组，快思考）**：`node scratch/prompt-tuning/eval.js --cloud`（默认 fast）
+3. **B 组（实验组，深度思考）**：`node scratch/prompt-tuning/eval.js --cloud --thinking high`
+4. **对比**：`node scratch/prompt-tuning/eval.js --compare`，并排显示每组每轮评分/"没想到"，并输出命中率差和平均分差
+
+每组结果自动保存到 `scratch/prompt-tuning/results/`（`fast.json/.md` 和 `thinking-high.json/.md`），不会互相覆盖；重跑同组会覆盖旧文件。
+
+注意：`--cloud` 模式下每轮会把带 `reasoning` 字段的 JSON payload 打印出来，粘贴进云端测试即可；评分照旧（1-5 + y/n）。
+
+结论回写：若 B 组命中率明显更高 → 正式 dialogue 云函数写入 `reasoning_effort`（建议 medium 起步，high 用于复杂轮次）；若差距不大 → 用 fast，省延迟省 token。
 
 ## 三、及格线判定（文档原文）
 
